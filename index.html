@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS GLOBAL — Trust & Innovation</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060d1f',
+              900: '#0a1628',
+              800: '#0f172a',
+              700: '#1a2542',
+              600: '#243354',
+            },
+            platinum: {
+              100: '#f0f1f3',
+              200: '#d8dbe2',
+              300: '#b8bcc6',
+              400: '#9ca1ae',
+            },
+            electric: {
+              400: '#3b82f6',
+              500: '#2563eb',
+              600: '#1d4ed8',
+            },
+          },
+          fontFamily: {
+            sans: ['"Helvetica Neue"', '"Noto Sans JP"', 'Arial', 'sans-serif'],
+            display: ['"Helvetica Neue"', 'Roboto', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Helvetica Neue', 'Noto Sans JP', Arial, sans-serif; }
+
+    /* Scroll-driven fade-up animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children */
+    .stagger-children .fade-up:nth-child(1) { transition-delay: 0s; }
+    .stagger-children .fade-up:nth-child(2) { transition-delay: 0.15s; }
+    .stagger-children .fade-up:nth-child(3) { transition-delay: 0.3s; }
+    .stagger-children .fade-up:nth-child(4) { transition-delay: 0.45s; }
+
+    /* Button hover: border grows from center */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s ease, background-color 0.4s ease;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #fff;
+      transition: width 0.4s ease, left 0.4s ease;
+    }
+    .btn-primary:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* Ghost button */
+    .btn-ghost {
+      position: relative;
+      transition: color 0.4s ease, border-color 0.4s ease;
+    }
+    .btn-ghost::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #0f172a;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+    .btn-ghost:hover::before {
+      transform: scaleX(1);
+    }
+    .btn-ghost:hover {
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    /* Image parallax-like scale on hover */
+    .img-reveal {
+      overflow: hidden;
+    }
+    .img-reveal img {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-reveal:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Nav link underline animation */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #0f172a;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Thin separator line */
+    .separator {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d8dbe2, transparent);
+    }
+
+    /* Smooth scrolling */
+    html { scroll-behavior: smooth; }
+
+    /* Number counter style */
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+  </style>
+</head>
+<body class="bg-white text-navy-800 antialiased">
+
+  <!-- ============================================ -->
+  <!-- HEADER / NAVIGATION                          -->
+  <!-- ============================================ -->
+  <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 bg-white/0">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16">
+      <div class="flex items-center justify-between h-20 lg:h-24">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-8 h-8 bg-navy-800 group-hover:bg-electric-500 transition-colors duration-300 flex items-center justify-center">
+            <span class="text-white text-xs font-bold tracking-widest">N</span>
+          </div>
+          <span class="text-navy-800 text-sm font-bold tracking-[0.25em] uppercase">Nexus Global</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-12">
+          <a href="#about" class="nav-link text-xs font-medium tracking-[0.15em] uppercase text-navy-700 hover:text-navy-800 transition-colors">About</a>
+          <a href="#services" class="nav-link text-xs font-medium tracking-[0.15em] uppercase text-navy-700 hover:text-navy-800 transition-colors">Services</a>
+          <a href="#vision" class="nav-link text-xs font-medium tracking-[0.15em] uppercase text-navy-700 hover:text-navy-800 transition-colors">Vision</a>
+          <a href="#contact" class="nav-link text-xs font-medium tracking-[0.15em] uppercase text-navy-700 hover:text-navy-800 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Hamburger -->
+        <button id="menuBtn" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="メニューを開く">
+          <span class="block w-6 h-[1.5px] bg-navy-800 transition-all duration-300 origin-center" id="bar1"></span>
+          <span class="block w-6 h-[1.5px] bg-navy-800 transition-all duration-300" id="bar2"></span>
+          <span class="block w-4 h-[1.5px] bg-navy-800 transition-all duration-300 origin-center" id="bar3"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center gap-10 opacity-0 pointer-events-none transition-opacity duration-500">
+    <a href="#about" class="mobile-nav-link text-2xl font-light tracking-[0.15em] uppercase text-navy-800">About</a>
+    <a href="#services" class="mobile-nav-link text-2xl font-light tracking-[0.15em] uppercase text-navy-800">Services</a>
+    <a href="#vision" class="mobile-nav-link text-2xl font-light tracking-[0.15em] uppercase text-navy-800">Vision</a>
+    <a href="#contact" class="mobile-nav-link text-2xl font-light tracking-[0.15em] uppercase text-navy-800">Contact</a>
+  </div>
+
+
+  <!-- ============================================ -->
+  <!-- HERO — SPLIT SCREEN                          -->
+  <!-- ============================================ -->
+  <section class="relative min-h-screen flex flex-col lg:flex-row">
+    <!-- Left: Content -->
+    <div class="relative z-10 w-full lg:w-[45%] flex items-center px-8 lg:px-16 xl:px-24 py-32 lg:py-0 order-2 lg:order-1">
+      <div class="max-w-lg stagger-children">
+        <p class="fade-up text-xs font-medium tracking-[0.3em] uppercase text-platinum-400 mb-6">
+          Since 1987 — Tokyo / London / New York
+        </p>
+        <h1 class="fade-up text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.08] tracking-tight text-navy-800 mb-8">
+          Integrity<br>
+          <span class="text-navy-600">Drives</span><br>
+          Innovation<span class="text-electric-500">.</span>
+        </h1>
+        <p class="fade-up text-base lg:text-lg font-light leading-relaxed text-navy-700/70 mb-12 max-w-md">
+          信頼を基盤に、テクノロジーと知見を掛け合わせ、<br class="hidden sm:block">
+          次の時代を切り拓くソリューションを提供します。
+        </p>
+        <div class="fade-up flex flex-wrap items-center gap-4">
+          <a href="#services" class="btn-primary inline-flex items-center px-8 py-4 bg-navy-800 text-white text-xs font-medium tracking-[0.2em] uppercase hover:bg-navy-700 transition-colors">
+            Explore Services
+            <svg class="ml-3 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a href="#about" class="btn-ghost inline-flex items-center px-8 py-4 border border-navy-800/20 text-navy-800 text-xs font-medium tracking-[0.2em] uppercase relative z-0">
+            Our Story
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Hero Image -->
+    <div class="relative w-full lg:w-[55%] min-h-[50vh] lg:min-h-screen order-1 lg:order-2">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80"
+        alt="Modern architecture representing corporate vision"
+        class="absolute inset-0 w-full h-full object-cover"
+      >
+      <!-- Subtle gradient overlay for depth -->
+      <div class="absolute inset-0 bg-gradient-to-r from-white/30 via-transparent to-transparent lg:from-white/60"></div>
+      <!-- Bottom gradient for mobile text readability -->
+      <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent lg:hidden"></div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hidden lg:flex absolute bottom-10 left-16 items-center gap-4 z-10">
+      <div class="w-[1px] h-12 bg-navy-800/20 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-navy-800 animate-pulse origin-top"></div>
+      </div>
+      <span class="text-[10px] font-medium tracking-[0.25em] uppercase text-navy-800/40">Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- STATS BAR                                    -->
+  <!-- ============================================ -->
+  <section class="bg-navy-800">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16">
+      <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10">
+        <div class="fade-up py-16 lg:py-20 px-6 lg:px-12 text-center">
+          <p class="stat-number text-4xl lg:text-5xl font-bold text-white mb-2">37</p>
+          <p class="text-xs tracking-[0.2em] uppercase text-platinum-300/60">Years of Trust</p>
+        </div>
+        <div class="fade-up py-16 lg:py-20 px-6 lg:px-12 text-center">
+          <p class="stat-number text-4xl lg:text-5xl font-bold text-white mb-2">12</p>
+          <p class="text-xs tracking-[0.2em] uppercase text-platinum-300/60">Global Offices</p>
+        </div>
+        <div class="fade-up py-16 lg:py-20 px-6 lg:px-12 text-center">
+          <p class="stat-number text-4xl lg:text-5xl font-bold text-white mb-2">480<span class="text-electric-400">+</span></p>
+          <p class="text-xs tracking-[0.2em] uppercase text-platinum-300/60">Enterprise Clients</p>
+        </div>
+        <div class="fade-up py-16 lg:py-20 px-6 lg:px-12 text-center">
+          <p class="stat-number text-4xl lg:text-5xl font-bold text-white mb-2">3.2<span class="text-electric-400">T</span></p>
+          <p class="text-xs tracking-[0.2em] uppercase text-platinum-300/60">Assets Managed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- ABOUT SECTION                                -->
+  <!-- ============================================ -->
+  <section id="about" class="py-32 lg:py-40">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16">
+      <!-- Section Label -->
+      <div class="fade-up flex items-center gap-6 mb-20">
+        <div class="w-12 h-[1px] bg-navy-800/30"></div>
+        <p class="text-xs font-medium tracking-[0.3em] uppercase text-navy-800/40">About Us</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-center">
+        <!-- Image -->
+        <div class="lg:col-span-7 fade-up">
+          <div class="img-reveal">
+            <img
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80"
+              alt="Corporate office interior"
+              class="w-full aspect-[4/3] object-cover"
+            >
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="lg:col-span-5 stagger-children">
+          <h2 class="fade-up text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight tracking-tight text-navy-800 mb-8">
+            信頼こそが、<br>最大の資産。
+          </h2>
+          <p class="fade-up text-base font-light leading-[2] text-navy-700/70 mb-6">
+            1987年の創業以来、私たちは「誠実さ」と「先見性」を両輪に、企業の持続的成長を支援してきました。東京・ロンドン・ニューヨークの3拠点を軸に、グローバルな視座でクライアントの課題に向き合います。
+          </p>
+          <p class="fade-up text-base font-light leading-[2] text-navy-700/70 mb-10">
+            変化の激しい時代において、揺るがない基盤を築くこと。それが、私たちNexus Globalの使命です。
+          </p>
+          <a href="#" class="fade-up inline-flex items-center gap-3 text-xs font-medium tracking-[0.2em] uppercase text-navy-800 hover:text-electric-500 transition-colors group">
+            Learn More
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- SERVICES SECTION                             -->
+  <!-- ============================================ -->
+  <section id="services" class="bg-platinum-100/50 py-32 lg:py-40">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16">
+      <!-- Section Label -->
+      <div class="fade-up flex items-center gap-6 mb-8">
+        <div class="w-12 h-[1px] bg-navy-800/30"></div>
+        <p class="text-xs font-medium tracking-[0.3em] uppercase text-navy-800/40">Services</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-20 gap-8">
+        <h2 class="fade-up text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight tracking-tight text-navy-800 max-w-2xl">
+          卓越した専門性で、<br>未来を形にする。
+        </h2>
+        <p class="fade-up text-base font-light leading-relaxed text-navy-700/60 max-w-md">
+          各領域のプロフェッショナルが、クライアント固有の課題に最適化されたソリューションを設計・実行します。
+        </p>
+      </div>
+
+      <!-- Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="fade-up group bg-white p-10 lg:p-12 hover:shadow-xl transition-shadow duration-500">
+          <div class="img-reveal mb-8">
+            <img
+              src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80"
+              alt="Strategic consulting"
+              class="w-full aspect-[3/2] object-cover"
+            >
+          </div>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="text-xs font-medium text-platinum-400 tracking-wider">01</span>
+            <div class="w-8 h-[1px] bg-navy-800/20"></div>
+          </div>
+          <h3 class="text-xl font-bold text-navy-800 mb-4 tracking-tight">Strategic Advisory</h3>
+          <p class="text-sm font-light leading-relaxed text-navy-700/60 mb-8">
+            経営戦略の立案からM&Aアドバイザリーまで、企業の成長フェーズに応じた最適な戦略を提案します。
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.15em] uppercase text-navy-800 group-hover:text-electric-500 transition-colors">
+            Detail
+            <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="fade-up group bg-white p-10 lg:p-12 hover:shadow-xl transition-shadow duration-500">
+          <div class="img-reveal mb-8">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+              alt="Digital transformation"
+              class="w-full aspect-[3/2] object-cover"
+            >
+          </div>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="text-xs font-medium text-platinum-400 tracking-wider">02</span>
+            <div class="w-8 h-[1px] bg-navy-800/20"></div>
+          </div>
+          <h3 class="text-xl font-bold text-navy-800 mb-4 tracking-tight">Digital Transformation</h3>
+          <p class="text-sm font-light leading-relaxed text-navy-700/60 mb-8">
+            AI・クラウド・データ分析を駆使し、レガシーシステムの刷新から新たなビジネスモデルの構築までを一貫支援。
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.15em] uppercase text-navy-800 group-hover:text-electric-500 transition-colors">
+            Detail
+            <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="fade-up group bg-white p-10 lg:p-12 hover:shadow-xl transition-shadow duration-500">
+          <div class="img-reveal mb-8">
+            <img
+              src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&q=80"
+              alt="Risk management"
+              class="w-full aspect-[3/2] object-cover"
+            >
+          </div>
+          <div class="flex items-center gap-4 mb-6">
+            <span class="text-xs font-medium text-platinum-400 tracking-wider">03</span>
+            <div class="w-8 h-[1px] bg-navy-800/20"></div>
+          </div>
+          <h3 class="text-xl font-bold text-navy-800 mb-4 tracking-tight">Risk & Compliance</h3>
+          <p class="text-sm font-light leading-relaxed text-navy-700/60 mb-8">
+            グローバル規制への対応、内部統制の強化、サイバーセキュリティ戦略の策定を包括的にサポートします。
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.15em] uppercase text-navy-800 group-hover:text-electric-500 transition-colors">
+            Detail
+            <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- VISION — FULL-WIDTH IMAGE + OVERLAY          -->
+  <!-- ============================================ -->
+  <section id="vision" class="relative min-h-screen flex items-center">
+    <img
+      src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1800&q=80"
+      alt="Global network visualization"
+      class="absolute inset-0 w-full h-full object-cover"
+    >
+    <div class="absolute inset-0 bg-navy-950/75"></div>
+
+    <div class="relative z-10 max-w-[1440px] mx-auto px-8 lg:px-16 py-32 lg:py-40 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <div class="lg:col-span-7 stagger-children">
+          <div class="fade-up flex items-center gap-6 mb-12">
+            <div class="w-12 h-[1px] bg-white/30"></div>
+            <p class="text-xs font-medium tracking-[0.3em] uppercase text-white/40">Our Vision</p>
+          </div>
+          <h2 class="fade-up text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight text-white mb-10">
+            Beyond Boundaries,<br>
+            <span class="text-electric-400">Beyond</span> Expectations.
+          </h2>
+          <p class="fade-up text-lg font-light leading-[2] text-white/60 max-w-xl mb-12">
+            国境を越え、産業の枠を超え、常識を超える。私たちが目指すのは、クライアントと共に描く「まだ見ぬ未来」の実現です。
+          </p>
+          <a href="#contact" class="fade-up btn-primary inline-flex items-center px-8 py-4 bg-white text-navy-800 text-xs font-medium tracking-[0.2em] uppercase hover:bg-platinum-100 transition-colors">
+            Get in Touch
+            <svg class="ml-3 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- FEATURED INSIGHTS                            -->
+  <!-- ============================================ -->
+  <section class="py-32 lg:py-40">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16">
+      <div class="fade-up flex items-center gap-6 mb-8">
+        <div class="w-12 h-[1px] bg-navy-800/30"></div>
+        <p class="text-xs font-medium tracking-[0.3em] uppercase text-navy-800/40">Insights</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-20 gap-8">
+        <h2 class="fade-up text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight tracking-tight text-navy-800">
+          Knowledge &<br>Perspectives
+        </h2>
+        <a href="#" class="fade-up inline-flex items-center gap-3 text-xs font-medium tracking-[0.2em] uppercase text-navy-800 hover:text-electric-500 transition-colors group">
+          View All
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Insight 1 (Large) -->
+        <div class="fade-up group">
+          <a href="#" class="block">
+            <div class="img-reveal mb-8">
+              <img
+                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1000&q=80"
+                alt="Tech conference"
+                class="w-full aspect-[16/10] object-cover"
+              >
+            </div>
+            <div class="flex items-center gap-4 mb-4">
+              <span class="text-xs font-medium text-electric-500 tracking-wider">Technology</span>
+              <span class="text-xs text-platinum-400">2026.01.28</span>
+            </div>
+            <h3 class="text-xl lg:text-2xl font-bold text-navy-800 group-hover:text-electric-500 transition-colors tracking-tight leading-tight mb-3">
+              生成AIがもたらす金融業界の構造変化 — 2026年の展望
+            </h3>
+            <p class="text-sm font-light leading-relaxed text-navy-700/60">
+              大規模言語モデルの企業導入が加速する中、リスク管理・コンプライアンス領域での実践的活用事例を解説します。
+            </p>
+          </a>
+        </div>
+
+        <!-- Insight 2 & 3 (Stacked) -->
+        <div class="flex flex-col gap-8">
+          <div class="fade-up group">
+            <a href="#" class="flex flex-col sm:flex-row gap-6">
+              <div class="img-reveal flex-shrink-0 sm:w-48">
+                <img
+                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80"
+                  alt="Business leader"
+                  class="w-full aspect-[4/3] sm:aspect-square object-cover"
+                >
+              </div>
+              <div class="flex flex-col justify-center">
+                <div class="flex items-center gap-4 mb-3">
+                  <span class="text-xs font-medium text-electric-500 tracking-wider">Leadership</span>
+                  <span class="text-xs text-platinum-400">2026.01.15</span>
+                </div>
+                <h3 class="text-lg font-bold text-navy-800 group-hover:text-electric-500 transition-colors tracking-tight leading-snug mb-2">
+                  次世代リーダーに求められるグローバル・ガバナンスの視点
+                </h3>
+                <p class="text-sm font-light leading-relaxed text-navy-700/60">
+                  ESGとコーポレートガバナンスの融合が進む中、経営層に必要な意思決定フレームワークとは。
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <div class="separator"></div>
+
+          <div class="fade-up group">
+            <a href="#" class="flex flex-col sm:flex-row gap-6">
+              <div class="img-reveal flex-shrink-0 sm:w-48">
+                <img
+                  src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=600&q=80"
+                  alt="Data analysis"
+                  class="w-full aspect-[4/3] sm:aspect-square object-cover"
+                >
+              </div>
+              <div class="flex flex-col justify-center">
+                <div class="flex items-center gap-4 mb-3">
+                  <span class="text-xs font-medium text-electric-500 tracking-wider">Data</span>
+                  <span class="text-xs text-platinum-400">2025.12.20</span>
+                </div>
+                <h3 class="text-lg font-bold text-navy-800 group-hover:text-electric-500 transition-colors tracking-tight leading-snug mb-2">
+                  データドリブン経営の実装 — 定量分析と直感のバランス
+                </h3>
+                <p class="text-sm font-light leading-relaxed text-navy-700/60">
+                  意思決定の精度を高めるために、データサイエンスをどう経営に統合するか。先進企業の事例から紐解きます。
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- CONTACT CTA                                  -->
+  <!-- ============================================ -->
+  <section id="contact" class="bg-navy-800">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16 py-32 lg:py-40">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <div class="lg:col-span-7 stagger-children">
+          <div class="fade-up flex items-center gap-6 mb-12">
+            <div class="w-12 h-[1px] bg-white/20"></div>
+            <p class="text-xs font-medium tracking-[0.3em] uppercase text-white/30">Contact</p>
+          </div>
+          <h2 class="fade-up text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight tracking-tight text-white mb-6">
+            共に、次の一歩を。
+          </h2>
+          <p class="fade-up text-base font-light leading-[2] text-white/50 max-w-lg mb-12">
+            プロジェクトのご相談、パートナーシップのお問い合わせなど、<br class="hidden lg:block">
+            まずはお気軽にご連絡ください。
+          </p>
+          <div class="fade-up flex flex-wrap gap-4">
+            <a href="mailto:contact@nexusglobal.com" class="btn-primary inline-flex items-center px-8 py-4 bg-white text-navy-800 text-xs font-medium tracking-[0.2em] uppercase hover:bg-platinum-100 transition-colors">
+              Contact Us
+              <svg class="ml-3 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="fade-up space-y-8 lg:pl-12 lg:border-l border-white/10">
+            <div>
+              <p class="text-xs font-medium tracking-[0.2em] uppercase text-white/30 mb-3">Tokyo</p>
+              <p class="text-sm font-light text-white/70 leading-relaxed">
+                〒100-0005<br>
+                東京都千代田区丸の内1-1-1<br>
+                Nexus Tower 38F
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-medium tracking-[0.2em] uppercase text-white/30 mb-3">London</p>
+              <p class="text-sm font-light text-white/70 leading-relaxed">
+                One Canada Square, Level 42<br>
+                Canary Wharf, London E14 5AB
+              </p>
+            </div>
+            <div>
+              <p class="text-xs font-medium tracking-[0.2em] uppercase text-white/30 mb-3">New York</p>
+              <p class="text-sm font-light text-white/70 leading-relaxed">
+                One World Trade Center, 85th Floor<br>
+                New York, NY 10007
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================ -->
+  <!-- FOOTER                                       -->
+  <!-- ============================================ -->
+  <footer class="bg-navy-950">
+    <div class="max-w-[1440px] mx-auto px-8 lg:px-16 py-16">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-6 h-6 bg-white/10 flex items-center justify-center">
+            <span class="text-white text-[9px] font-bold tracking-widest">N</span>
+          </div>
+          <span class="text-white/40 text-xs font-medium tracking-[0.2em] uppercase">Nexus Global</span>
+        </div>
+
+        <!-- Footer Links -->
+        <nav class="flex flex-wrap items-center justify-center gap-8">
+          <a href="#" class="text-[11px] tracking-[0.15em] uppercase text-white/30 hover:text-white/60 transition-colors">Privacy</a>
+          <a href="#" class="text-[11px] tracking-[0.15em] uppercase text-white/30 hover:text-white/60 transition-colors">Terms</a>
+          <a href="#" class="text-[11px] tracking-[0.15em] uppercase text-white/30 hover:text-white/60 transition-colors">Careers</a>
+          <a href="#" class="text-[11px] tracking-[0.15em] uppercase text-white/30 hover:text-white/60 transition-colors">Sitemap</a>
+        </nav>
+
+        <!-- Copyright -->
+        <p class="text-[11px] text-white/20 tracking-wider">
+          &copy; 2026 Nexus Global Inc. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================ -->
+  <!-- JAVASCRIPT                                   -->
+  <!-- ============================================ -->
+  <script>
+    // ---- Intersection Observer: Fade Up ----
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.1,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach((el) => {
+      observer.observe(el);
+    });
+
+    // ---- Header: Background on scroll ----
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+
+      if (currentScroll > 80) {
+        header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+        header.classList.remove('bg-white/0');
+      } else {
+        header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+        header.classList.add('bg-white/0');
+      }
+
+      lastScroll = currentScroll;
+    });
+
+    // ---- Mobile Menu Toggle ----
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+
+      if (menuOpen) {
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+        bar1.style.transform = 'rotate(45deg) translateY(6px)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'rotate(-45deg) translateY(-6px)';
+        bar3.style.width = '1.5rem';
+      } else {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+        bar1.style.transform = '';
+        bar2.style.opacity = '1';
+        bar3.style.transform = '';
+        bar3.style.width = '1rem';
+      }
+    });
+
+    // Close mobile menu on nav click
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+        bar1.style.transform = '';
+        bar2.style.opacity = '1';
+        bar3.style.transform = '';
+        bar3.style.width = '1rem';
+      });
+    });
+  </script>
+
+</body>
+</html>
